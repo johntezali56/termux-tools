@@ -16,7 +16,7 @@ if path=$(command -v rish); then
   out=$(TT_TIMEOUT=20 rsh 'id -u')
   case "$out" in 2000|0) log_success "Shizuku answers" ;; *) bad "Shizuku is not answering" "Open Shizuku, start it, allow Termux. Output: ${out:-none}" ;; esac
 else
-  bad "rish not found" "Shizuku > Use Shizuku in terminal apps > Export files, copy both into \$PREFIX/bin, chmod +x \$PREFIX/bin/rish"
+  bad "rish not found" "Run: shizuku-menu rish, or Shizuku > Use Shizuku in terminal apps > Export files, copy both into \$PREFIX/bin, chmod +x \$PREFIX/bin/rish"
 fi
 echo
 if [ "$FAILS" = 0 ]; then log_success "All good."; else log_error "$FAILS problem(s)."; exit 1; fi

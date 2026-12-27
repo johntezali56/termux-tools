@@ -2,6 +2,19 @@
 
 `shizuku-menu` opens the menu. `shizuku-menu <tool> [options]` runs one directly.
 
+## Setup and elevation
+```bash
+shizuku-menu rish            # install Shizuku's rish + rish_shizuku.dex into Termux
+shizuku-menu elevate grant   # extra permissions (asks first)
+shizuku-menu elevate status
+shizuku-menu elevate undo
+shz id                       # run any command at adb level
+```
+`rish` looks in the installed Shizuku app first, then in your Download folder.
+`elevate grant` gives Termux: change secure settings, system dumps and logs, usage stats, all files access, draw over apps, no battery limit, and no background-process killing. Every script you run in Termux gets these too.
+
+This is adb level, not root: other apps' private data stays closed, and Shizuku has to be started again after a reboot.
+
 ## Cache cleaner
 ```bash
 clearcache              # user-installed apps
@@ -17,7 +30,7 @@ CC_TIMEOUT=15 clearcache   # wait longer per app
 
 It never runs a plain `pm clear`, so logins, chats and settings stay. "Free space gained" is the change in free storage, so other activity on the phone can shift it.
 
-## All 20 tools
+## All 23 tools
 | Tool | What it does | Example |
 |---|---|---|
 | `clean` | Cache cleaner | `shizuku-menu clean --all` |
@@ -35,6 +48,9 @@ It never runs a plain `pm clear`, so logins, chats and settings stay. "Free spac
 | `battery` | Battery details | |
 | `screen` | Screenshot or screen recording | `shizuku-menu screen record 30` |
 | `anim` | Animation speed | `shizuku-menu anim 0.5` |
+| `rish` | Install rish into Termux | |
+| `elevate` | Extra permissions, with undo | `shizuku-menu elevate grant` |
+| `shell` | Shizuku shell, also `shz` | `shz pm list packages` |
 | `doctor` | Check the setup, say what to fix | |
 | `net` | Local IP and ping | `shizuku-menu net public` |
 | `dns` | Private DNS, AdGuard blocks many ads | `shizuku-menu dns adguard` |

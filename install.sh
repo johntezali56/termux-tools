@@ -15,7 +15,9 @@ fi
 if [ -d "$TARGET_BIN" ] && [ -w "$TARGET_BIN" ]; then
   ln -sf "$ROOT_DIR/menu.sh" "$TARGET_BIN/shizuku-menu"
   ln -sf "$ROOT_DIR/tools/cleaner/clearcache.sh" "$TARGET_BIN/clearcache"
+  ln -sf "$ROOT_DIR/tools/system/shz.sh" "$TARGET_BIN/shz"
   log_success "Installed commands:"
+  echo -e "  • ${GREEN}shz${NC}           → run a command with Shizuku (adb level)"
   echo -e "  • ${GREEN}clearcache${NC}    → run the cache cleaner directly"
   echo -e "  • ${GREEN}shizuku-menu${NC}  → open the full toolkit menu"
 else

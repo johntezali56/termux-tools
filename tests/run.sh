@@ -55,5 +55,19 @@ menu nosuch; check "unknown tool" 'grep -q "Unknown tool" "$T/out"'
 mkdir -p "$T/sd/a/empty" "$T/sd/a/full"; echo 1 > "$T/sd/a/full/f"; ln -s "$T/sd" "$T/sdlink"
 echo y | EF_TARGET="$T/sdlink/" bash tools/cleaner/empty_folders.sh >/dev/null 2>&1
 check "empty folders removed through a link" '[ ! -d "$T/sd/a/empty" ] && [ -f "$T/sd/a/full/f" ]'
-menu help; check "help lists 20 tools" '[ "$(grep -c "\[ *[0-9]*\]" "$T/out")" = 20 ]'
+menu help; check "help lists 23 tools" '[ "$(grep -c "\[ *[0-9]*\]" "$T/out")" = 23 ]'
+# rish installer: from an exported folder and from an APK
+mkdir -p "$T/pfx/bin" "$T/exp" "$T/apk/assets"
+printf '#!/system/bin/sh\r\n[ -z "$RISH_APPLICATION_ID" ] && export RISH_APPLICATION_ID="PKG"\r\n' > "$T/exp/rish"; echo dex > "$T/exp/rish_shizuku.dex"
+PREFIX="$T/pfx" bash menu.sh rish "$T/exp" >/dev/null 2>&1 </dev/null
+check "rish installed with package name" 'grep -q "com.termux" "$T/pfx/bin/rish" && ! grep -q "\"PKG\"" "$T/pfx/bin/rish"'
+check "dex is read-only" '[ "$(stat -c %a "$T/pfx/bin/rish_shizuku.dex")" = 400 ]'
+cp "$T/exp/rish" "$T/exp/rish_shizuku.dex" "$T/apk/assets/"; (cd "$T/apk" && python3 -m zipfile -c "$T/s.apk" assets)
+rm -rf "$T/pfx/bin"; mkdir -p "$T/pfx/bin"
+PREFIX="$T/pfx" bash menu.sh rish "$T/s.apk" >/dev/null 2>&1 </dev/null
+if command -v unzip >/dev/null; then check "rish taken from an APK" '[ -s "$T/pfx/bin/rish" ] && [ -s "$T/pfx/bin/rish_shizuku.dex" ]'; else echo "skip APK test (no unzip)"; fi
+for c in pm appops dumpsys device_config settings; do printf '#!/usr/bin/env bash\necho "%s $*" >> "%s/elev.log"\n' "$c" "$T" > "$T/bin/$c"; chmod +x "$T/bin/$c"; done
+menu elevate grant; check "grant asks first" '[ ! -f "$T/elev.log" ]'
+menu elevate grant --yes; check "grant runs" 'grep -q "pm grant com.termux android.permission.WRITE_SECURE_SETTINGS" "$T/elev.log"'
+menu elevate undo; check "undo runs" 'grep -q "pm revoke com.termux android.permission.READ_LOGS" "$T/elev.log"'
 exit $fail
