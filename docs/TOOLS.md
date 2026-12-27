@@ -15,6 +15,16 @@ shz id                       # run any command at adb level
 
 This is adb level, not root: other apps' private data stays closed, and Shizuku has to be started again after a reboot.
 
+## Offline activation
+For Shizuku builds with an offline start (such as Shizuku-m 13.6.0.r2), which pins ADB to port 5555:
+```bash
+shizuku-menu offline prepare   # while Shizuku is running
+shizuku-menu offline           # is offline start possible?
+shizuku-menu offline start     # start Shizuku over 127.0.0.1:5555 (pkg install android-tools)
+```
+The first start still needs wireless debugging while online. If your phone closes port 5555 on reboot, you have to do that again.
+While port 5555 is open, other devices on the same Wi-Fi can try to connect. Only approve prompts you started yourself.
+
 ## Cache cleaner
 ```bash
 clearcache              # user-installed apps
@@ -30,7 +40,7 @@ CC_TIMEOUT=15 clearcache   # wait longer per app
 
 It never runs a plain `pm clear`, so logins, chats and settings stay. "Free space gained" is the change in free storage, so other activity on the phone can shift it.
 
-## All 23 tools
+## All 24 tools
 | Tool | What it does | Example |
 |---|---|---|
 | `clean` | Cache cleaner | `shizuku-menu clean --all` |
@@ -51,6 +61,7 @@ It never runs a plain `pm clear`, so logins, chats and settings stay. "Free spac
 | `rish` | Install rish into Termux | |
 | `elevate` | Extra permissions, with undo | `shizuku-menu elevate grant` |
 | `shell` | Shizuku shell, also `shz` | `shz pm list packages` |
+| `offline` | Offline activation | `shizuku-menu offline start` |
 | `doctor` | Check the setup, say what to fix | |
 | `net` | Local IP and ping | `shizuku-menu net public` |
 | `dns` | Private DNS, AdGuard blocks many ads | `shizuku-menu dns adguard` |

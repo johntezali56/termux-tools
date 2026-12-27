@@ -22,6 +22,7 @@ Phone|doctor|system/doctor|Check Shizuku setup
 Shizuku|rish|system/setup_rish|Install rish into Termux
 Shizuku|elevate|system/elevate|Extra permissions for Termux
 Shizuku|shell|system/shz|Open a Shizuku shell
+Shizuku|offline|system/offline|Offline activation
 Network|net|network/net_check|Network check
 Network|dns|network/private_dns|Private DNS / ad blocking
 Network|serve|network/serve_folder|Share a folder

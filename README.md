@@ -4,7 +4,8 @@ A colorful, modular CLI toolkit for **Termux** that uses **Shizuku (`rish`)** wi
 
 ## What's New in v1.2.0
 - `shizuku-menu rish` installs rish for you, `shizuku-menu elevate grant` gives Termux extra permissions, `shz <cmd>` runs commands at adb level
-- 23 tools in one menu, full list in [docs/TOOLS.md](docs/TOOLS.md). Run one directly: `shizuku-menu <tool>`
+- `shizuku-menu offline` helps builds that start over local ADB
+- 24 tools in one menu, full list in [docs/TOOLS.md](docs/TOOLS.md). Run one directly: `shizuku-menu <tool>`
 - `clearcache --all`, `--dry-run`, `--no-trim`, `--fast`
 - Fixed: the per-app trim call did nothing, and the empty-folder cleaner never found anything
 - Freeze refuses core system packages; `shizuku-menu doctor` checks your Shizuku setup

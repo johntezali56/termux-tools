@@ -55,7 +55,7 @@ menu nosuch; check "unknown tool" 'grep -q "Unknown tool" "$T/out"'
 mkdir -p "$T/sd/a/empty" "$T/sd/a/full"; echo 1 > "$T/sd/a/full/f"; ln -s "$T/sd" "$T/sdlink"
 echo y | EF_TARGET="$T/sdlink/" bash tools/cleaner/empty_folders.sh >/dev/null 2>&1
 check "empty folders removed through a link" '[ ! -d "$T/sd/a/empty" ] && [ -f "$T/sd/a/full/f" ]'
-menu help; check "help lists 23 tools" '[ "$(grep -c "\[ *[0-9]*\]" "$T/out")" = 23 ]'
+menu help; check "help lists 24 tools" '[ "$(grep -c "\[ *[0-9]*\]" "$T/out")" = 24 ]'
 # rish installer: from an exported folder and from an APK
 mkdir -p "$T/pfx/bin" "$T/exp" "$T/apk/assets"
 printf '#!/system/bin/sh\r\n[ -z "$RISH_APPLICATION_ID" ] && export RISH_APPLICATION_ID="PKG"\r\n' > "$T/exp/rish"; echo dex > "$T/exp/rish_shizuku.dex"
@@ -70,4 +70,12 @@ for c in pm appops dumpsys device_config settings; do printf '#!/usr/bin/env bas
 menu elevate grant; check "grant asks first" '[ ! -f "$T/elev.log" ]'
 menu elevate grant --yes; check "grant runs" 'grep -q "pm grant com.termux android.permission.WRITE_SECURE_SETTINGS" "$T/elev.log"'
 menu elevate undo; check "undo runs" 'grep -q "pm revoke com.termux android.permission.READ_LOGS" "$T/elev.log"'
+# offline activation with a fake adb and getprop
+printf '#!/usr/bin/env bash\necho 5555\n' > "$T/bin/getprop"
+printf '#!/usr/bin/env bash\necho "$*" >> "%s/adb.log"\n[ "$1" = connect ] && echo "failed to connect"\n' "$T" > "$T/bin/adb"
+chmod +x "$T/bin/getprop" "$T/bin/adb"
+menu offline status; check "offline status sees port" 'grep -q "offline start is possible" "$T/out"'
+mv "$T/bin/rish" "$T/bin/rish.off"
+menu offline start; check "start stops when adb cannot connect" 'grep -q "No ADB on port" "$T/out" && ! grep -q shell "$T/adb.log"'
+mv "$T/bin/rish.off" "$T/bin/rish"
 exit $fail
