@@ -10,7 +10,7 @@ require_rish || exit 1
 read -rp "$(echo -e "${CYAN}Filter keyword (leave blank for all): ${NC}")" FILTER
 loading_screen "Listing user-installed packages..."
 if [ -n "$FILTER" ]; then
-  rish -c "pm list packages -3" | sed 's/package://g' | tr -d '\r' | grep -i "$FILTER" | sort
+  rish -c "pm list packages -3" | sed 's/package://g' | tr -d '\r' | grep -i -F -- "$FILTER" | sort
 else
   rish -c "pm list packages -3" | sed 's/package://g' | tr -d '\r' | sort
 fi

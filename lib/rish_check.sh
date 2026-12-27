@@ -3,6 +3,7 @@
 
 LIB_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 source "$LIB_DIR/ui.sh"
+export RISH_APPLICATION_ID="${RISH_APPLICATION_ID:-com.termux}"
 
 require_rish() {
   if ! command -v rish >/dev/null 2>&1; then

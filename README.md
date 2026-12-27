@@ -1,8 +1,14 @@
-# Termux Shizuku Cache Cleaner & Toolkit (v1.1.3)
+# Termux Shizuku Cache Cleaner & Toolkit (v1.2.0)
 
 A colorful, modular CLI toolkit for **Termux** that uses **Shizuku (`rish`)** without root—featuring per-app `1–100%` loading screens, spinner animations, wave transitions, honest cache reporting, and symlink-safe path resolution.
 
-## What's New in v1.1.3
+## What's New in v1.2.0
+- 20 tools in one menu, full list in [docs/TOOLS.md](docs/TOOLS.md). Run one directly: `shizuku-menu <tool>`
+- `clearcache --all`, `--dry-run`, `--no-trim`, `--fast`
+- Fixed: the per-app trim call did nothing, and the empty-folder cleaner never found anything
+- Freeze refuses core system packages; `shizuku-menu doctor` checks your Shizuku setup
+
+## Per-app animation
 - Every app now gets its own animated block:
   1. `┌─[i/total] Initializing: <pkg>`
   2. Animated Braille spinner + `Clearing cache... ▰▱ 10% → 100%`

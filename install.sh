@@ -5,6 +5,7 @@ source "$ROOT_DIR/lib/ui.sh"
 print_banner
 loading_screen "Installing shortcuts & permissions..."
 chmod +x "$ROOT_DIR/menu.sh" "$ROOT_DIR/install.sh" "$ROOT_DIR"/lib/*.sh "$ROOT_DIR"/tools/*/*.sh
+[ -n "$PREFIX" ] && [ -f "$PREFIX/bin/rish_shizuku.dex" ] && chmod 400 "$PREFIX/bin/rish_shizuku.dex"
 
 TARGET_BIN="${PREFIX:-/data/data/com.termux/files/usr/bin}/bin"
 if [ ! -d "$TARGET_BIN" ]; then

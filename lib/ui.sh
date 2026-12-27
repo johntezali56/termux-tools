@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Shared UI helpers, colors, banner, loading screens, and animations (v1.1.3)
+# Shared UI helpers, colors, banner, loading screens, and animations (v1.2.0)
 
 export RED='\033[0;31m'
 export GREEN='\033[0;32m'
@@ -15,7 +15,7 @@ export NC='\033[0m'
 print_banner() {
   clear
   echo -e "${CYAN}╔══════════════════════════════════════════════════════╗${NC}"
-  echo -e "${CYAN}║${WHITE}          TERMUX SHIZUKU TOOLKIT  v1.1.3             ${CYAN}║${NC}"
+  echo -e "${CYAN}║${WHITE}          TERMUX SHIZUKU TOOLKIT  v1.2.0             ${CYAN}║${NC}"
   echo -e "${CYAN}║${MAGENTA}      No-Root Android Utility Suite (via rish)       ${CYAN}║${NC}"
   echo -e "${CYAN}╚══════════════════════════════════════════════════════╝${NC}"
   echo -e "${YELLOW}  Author:${NC} johntezali56@gmail.com"
