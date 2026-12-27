@@ -1,0 +1,24 @@
+# Termux Shizuku Cache Cleaner & Toolkit (v1.1.3)
+
+A colorful, modular CLI toolkit for **Termux** that uses **Shizuku (`rish`)** without root—featuring per-app `1–100%` loading screens, spinner animations, wave transitions, honest cache reporting, and symlink-safe path resolution.
+
+## What's New in v1.1.3
+- Every app now gets its own animated block:
+  1. `┌─[i/total] Initializing: <pkg>`
+  2. Animated Braille spinner + `Clearing cache... ▰▱ 10% → 100%`
+  3. `└─ [CLEARED ✓] Freed: <amount>` (or `[PROTECTED]` / `[CHECKED ✓]` with honest `0 KB` reporting)
+  4. Wave transition (`[WAVE] · ✦ ⚡ ✧ » ✓ [NEXT APP]`) before moving to the next app.
+
+## Installation
+```bash
+git clone https://github.com/johntezali56/termux-tools.git
+cd termux-tools
+chmod +x install.sh
+./install.sh
+```
+
+## Credits
+- **Author & Maintainer:** `johntezali56@gmail.com`
+
+## License
+MIT License — see [LICENSE](LICENSE).
